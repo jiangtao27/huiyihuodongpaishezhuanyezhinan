@@ -120,24 +120,6 @@
             background: rgba(34, 197, 94, 0.1);
         }
         
-        .focal-sim {
-            position: relative;
-            overflow: hidden;
-            background: #1e293b;
-            border-radius: 12px;
-        }
-        
-        .focal-frame {
-            position: absolute;
-            border: 2px solid rgba(255,255,255,0.3);
-            transition: all 0.5s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: rgba(255,255,255,0.5);
-            font-size: 12px;
-        }
-        
         @media print {
             .no-print { display: none !important; }
             .print-break { page-break-before: always; }
@@ -217,6 +199,25 @@
             color: #fca5a5;
         }
         
+        .quality-card {
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            border: 2px solid #3b82f6;
+        }
+        
+        .dark .quality-card {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(37, 99, 235, 0.1) 100%);
+            border-color: #3b82f6;
+        }
+        
+        .error-prevent {
+            background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+            border-left: 4px solid #ef4444;
+        }
+        
+        .dark .error-prevent {
+            background: rgba(239, 68, 68, 0.05);
+        }
+        
         @media (max-width: 768px) {
             .emergency-sidebar { width: 260px; right: -280px; }
             .emergency-sidebar.open { right: 10px; }
@@ -284,12 +285,12 @@
                 
                 <div class="hidden lg:flex items-center space-x-1">
                     <a href="#preparation" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary hover:bg-sky-50 dark:hover:bg-slate-800 transition-colors">准备</a>
-                    <a href="#mobile" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary hover:bg-sky-50 dark:hover:bg-slate-800 transition-colors">手机拍摄</a>
-                    <a href="#settings" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary hover:bg-sky-50 dark:hover:bg-slate-800 transition-colors">相机设置</a>
+                    <a href="#settings" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary hover:bg-sky-50 dark:hover:bg-slate-800 transition-colors">设置</a>
                     <a href="#checklist" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary hover:bg-sky-50 dark:hover:bg-slate-800 transition-colors">必拍清单</a>
                     <a href="#scenes" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary hover:bg-sky-50 dark:hover:bg-slate-800 transition-colors">场景</a>
                     <a href="#rhyme" class="px-3 py-2 rounded-lg text-sm font-medium text-secondary hover:bg-orange-50 dark:hover:bg-slate-800 transition-colors"><i class="fas fa-magic mr-1"></i>口诀</a>
                     <a href="#etiquette" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary hover:bg-sky-50 dark:hover:bg-slate-800 transition-colors">礼仪</a>
+                    <a href="#quality" class="px-3 py-2 rounded-lg text-sm font-medium text-emerald-600 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-slate-800 transition-colors font-bold"><i class="fas fa-shield-check mr-1"></i>防错</a>
                     
                     <button onclick="toggleDark()" class="ml-2 p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" title="切换深色模式">
                         <i class="fas fa-moon dark:hidden"></i>
@@ -316,11 +317,12 @@
         <div id="mobileMenu" class="hidden lg:hidden glass border-t border-slate-200 dark:border-slate-700 no-print">
             <div class="px-4 pt-2 pb-4 space-y-1">
                 <a href="#preparation" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 dark:text-slate-300 hover:text-primary hover:bg-sky-50 dark:hover:bg-slate-800">前期准备</a>
-                <a href="#mobile" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 dark:text-slate-300 hover:text-primary hover:bg-sky-50 dark:hover:bg-slate-800">手机拍摄</a>
+                <a href="#settings" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 dark:text-slate-300 hover:text-primary hover:bg-sky-50 dark:hover:bg-slate-800">相机设置</a>
                 <a href="#checklist" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 dark:text-slate-300 hover:text-primary hover:bg-sky-50 dark:hover:bg-slate-800">必拍清单</a>
                 <a href="#scenes" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 dark:text-slate-300 hover:text-primary hover:bg-sky-50 dark:hover:bg-slate-800">场景实战</a>
                 <a href="#rhyme" class="block px-3 py-2 rounded-md text-base font-medium text-secondary hover:bg-orange-50 dark:hover:bg-slate-800">拍摄口诀</a>
                 <a href="#etiquette" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 dark:text-slate-300 hover:text-primary hover:bg-sky-50 dark:hover:bg-slate-800">职业礼仪</a>
+                <a href="#quality" class="block px-3 py-2 rounded-md text-base font-medium text-emerald-600 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-slate-800 font-bold">质量保障与防错</a>
             </div>
         </div>
     </nav>
@@ -345,7 +347,7 @@
                 
                 <p class="text-lg md:text-xl text-slate-600 dark:text-slate-400 mb-8 leading-relaxed">
                     从前期准备到后期交付，全方位提升你的专业摄影技能。<br class="hidden md:block">
-                    新增手机拍摄模式、必拍数量清单、行业口诀速记。
+                    新增必拍数量清单、行业口诀速记、质量防错机制。
                 </p>
                 
                 <div class="flex flex-wrap justify-center gap-4">
@@ -363,7 +365,7 @@
     <!-- 主体内容 -->
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <!-- 拍摄口诀速记卡（新增） -->
+        <!-- 拍摄口诀速记卡 -->
         <section id="rhyme" class="section-fade mb-12 no-print">
             <div class="rhyme-card rounded-3xl p-8 shadow-xl relative">
                 <div class="flex items-center gap-3 mb-6">
@@ -511,87 +513,6 @@
             </div>
         </section>
 
-        <!-- 新增：手机拍摄模式 -->
-        <section id="mobile" class="section-fade mb-16 no-print">
-            <div class="flex items-center gap-4 mb-6">
-                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center text-white text-xl shadow-lg">
-                    <i class="fas fa-mobile-alt"></i>
-                </div>
-                <div>
-                    <h2 class="text-3xl font-bold text-slate-800 dark:text-white">手机拍摄模式</h2>
-                    <p class="text-slate-500 dark:text-slate-400 mt-1">应急备用与辅助拍摄方案</p>
-                </div>
-            </div>
-
-            <div class="bg-white dark:bg-slate-800 rounded-3xl p-8 shadow-xl border border-slate-200 dark:border-slate-700">
-                <div class="grid md:grid-cols-3 gap-6">
-                    <div class="space-y-4">
-                        <h3 class="font-bold text-slate-800 dark:text-white flex items-center gap-2">
-                            <i class="fas fa-cog text-purple-500"></i> 基础设置
-                        </h3>
-                        <ul class="space-y-3 text-sm text-slate-600 dark:text-slate-400">
-                            <li class="flex items-start gap-2">
-                                <span class="w-5 h-5 rounded bg-purple-100 dark:bg-purple-900/30 text-purple-600 flex items-center justify-center text-xs font-bold flex-shrink-0">1</span>
-                                <span><strong>开启网格线</strong>（设置-相机-网格）：辅助构图，确保会标与人物水平线平直</span>
-                            </li>
-                            <li class="flex items-start gap-2">
-                                <span class="w-5 h-5 rounded bg-purple-100 dark:bg-purple-900/30 text-purple-600 flex items-center justify-center text-xs font-bold flex-shrink-0">2</span>
-                                <span><strong>关闭美颜模式</strong>：选择最高分辨率，保留细节与真实感</span>
-                            </li>
-                            <li class="flex items-start gap-2">
-                                <span class="w-5 h-5 rounded bg-purple-100 dark:bg-purple-900/30 text-purple-600 flex items-center justify-center text-xs font-bold flex-shrink-0">3</span>
-                                <span><strong>弱光环境开启夜景模式</strong>：避免直接使用闪光灯造成油光脸</span>
-                            </li>
-                            <li class="flex items-start gap-2">
-                                <span class="w-5 h-5 rounded bg-purple-100 dark:bg-purple-900/30 text-purple-600 flex items-center justify-center text-xs font-bold flex-shrink-0">4</span>
-                                <span><strong>HDR模式</strong>：阴天时开启，平衡高光与阴影</span>
-                            </li>
-                        </ul>
-                    </div>
-
-                    <div class="space-y-4">
-                        <h3 class="font-bold text-slate-800 dark:text-white flex items-center gap-2">
-                            <i class="fas fa-compress-alt text-pink-500"></i> 焦距选择
-                        </h3>
-                        <div class="space-y-3">
-                            <div class="p-3 bg-slate-50 dark:bg-slate-700/50 rounded-lg">
-                                <span class="font-bold text-slate-700 dark:text-slate-300 block mb-1">广角模式（0.5x-1x）</span>
-                                <span class="text-xs text-slate-500 dark:text-slate-400">拍摄会场全景、大合影、空镜素材。注意边缘变形，人物尽量居中。</span>
-                            </div>
-                            <div class="p-3 bg-slate-50 dark:bg-slate-700/50 rounded-lg">
-                                <span class="font-bold text-slate-700 dark:text-slate-300 block mb-1">主摄（1x）</span>
-                                <span class="text-xs text-slate-500 dark:text-slate-400">签到台、茶歇交流、会议花絮。最接近真实所见。</span>
-                            </div>
-                            <div class="p-3 bg-slate-50 dark:bg-slate-700/50 rounded-lg">
-                                <span class="font-bold text-slate-700 dark:text-slate-300 block mb-1">长焦（2x-3x）</span>
-                                <span class="text-xs text-slate-500 dark:text-slate-400">领导特写、颁奖细节。避免数码变焦，保持画质清晰。</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="space-y-4">
-                        <h3 class="font-bold text-slate-800 dark:text-white flex items-center gap-2">
-                            <i class="fas fa-magic text-secondary"></i> 拍摄技巧
-                        </h3>
-                        <ul class="space-y-3 text-sm text-slate-600 dark:text-slate-400">
-                            <li class="p-3 bg-orange-50 dark:bg-orange-900/20 rounded-lg border-l-4 border-secondary">
-                                <span class="font-bold block mb-1">连拍模式</span>
-                                <span class="text-xs">长按快门进行连拍，捕捉领导抬头瞬间，事后挑选最佳表情。</span>
-                            </li>
-                            <li class="p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg border-l-4 border-primary">
-                                <span class="font-bold block mb-1">专业模式（如有）</span>
-                                <span class="text-xs">手动调整ISO（控制在1600以下减少噪点）与快门速度（≥1/125s）。</span>
-                            </li>
-                            <li class="p-3 bg-emerald-50 dark:bg-emerald-900/20 rounded-lg border-l-4 border-emerald-500">
-                                <span class="font-bold block mb-1">钨丝灯白平衡</span>
-                                <span class="text-xs">室内会议通常使用日光灯（色温高），手动调整避免偏黄/偏蓝。</span>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
-
         <!-- 相机设置 -->
         <section id="settings" class="section-fade mb-16">
             <div class="flex items-center gap-4 mb-6">
@@ -676,7 +597,7 @@
             </div>
         </section>
 
-        <!-- 新增：必拍数量清单 -->
+        <!-- 必拍数量标准清单 -->
         <section id="checklist" class="section-fade mb-16 print-break">
             <div class="flex items-center gap-4 mb-6">
                 <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-400 flex items-center justify-center text-white text-xl shadow-lg">
@@ -919,7 +840,7 @@
                     </div>
                 </div>
 
-                <!-- 观众反应（新增重点） -->
+                <!-- 观众反应 -->
                 <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-lg border border-slate-200 dark:border-slate-700 overflow-hidden card-hover group cursor-pointer" onclick="toggleCard(this)">
                     <div class="h-2 bg-emerald-500"></div>
                     <div class="p-6">
@@ -944,7 +865,7 @@
                                 </li>
                                 <li class="flex items-start gap-2">
                                     <span class="text-emerald-500 mt-1">▸</span>
-                                    <span><strong>散会后：</span>意犹未尽、继续交流</span>
+                                    <span><strong>散会后：</strong>意犹未尽、继续交流</span>
                                 </li>
                             </ul>
                             <div class="mt-4 p-3 bg-emerald-50 dark:bg-emerald-900/20 rounded-lg text-xs text-emerald-700 dark:text-emerald-400">
@@ -959,7 +880,7 @@
             </div>
         </section>
 
-        <!-- 职业礼仪（增加着装要求） -->
+        <!-- 职业礼仪 -->
         <section id="etiquette" class="section-fade mb-16 print-break">
             <div class="flex items-center gap-4 mb-6">
                 <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-rose-500 to-pink-500 flex items-center justify-center text-white text-xl shadow-lg">
@@ -1046,8 +967,183 @@
             </div>
         </section>
 
-        <!-- 后期补充：PPT拼接技巧 -->
-        <section id="postproduction" class="section-fade mb-20">
+        <!-- 新增：质量保障与防错（核心补充） -->
+        <section id="quality" class="section-fade mb-16 print-break">
+            <div class="flex items-center gap-4 mb-6">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500 to-green-600 flex items-center justify-center text-white text-xl shadow-lg">
+                    <i class="fas fa-shield-check"></i>
+                </div>
+                <div>
+                    <h2 class="text-3xl font-bold text-slate-800 dark:text-white">如何保质量，不犯错</h2>
+                    <p class="text-slate-500 dark:text-slate-400 mt-1">质量保障机制与常见错误预防</p>
+                </div>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-6">
+                <!-- 防错机制 -->
+                <div class="quality-card rounded-2xl p-6 shadow-lg relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-blue-500/10 rounded-full -mr-8 -mt-8"></div>
+                    <h3 class="font-bold text-slate-800 dark:text-white mb-4 flex items-center gap-2 text-lg">
+                        <i class="fas fa-copy text-blue-600"></i> 双保险机制
+                    </h3>
+                    <div class="space-y-4 text-sm">
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center text-blue-600 flex-shrink-0">
+                                <i class="fas fa-memory"></i>
+                            </div>
+                            <div>
+                                <span class="font-bold text-slate-700 dark:text-slate-300 block">双卡记录</span>
+                                <span class="text-slate-600 dark:text-slate-400 text-xs">主卡RAW+副卡JPG同时写入，单卡损坏仍有备份</span>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center text-blue-600 flex-shrink-0">
+                                <i class="fas fa-battery-three-quarters"></i>
+                            </div>
+                            <div>
+                                <span class="font-bold text-slate-700 dark:text-slate-300 block">双电续航</span>
+                                <span class="text-slate-600 dark:text-slate-400 text-xs">电池满电+备用电，低电量预警立即更换，不冒险</span>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center text-blue-600 flex-shrink-0">
+                                <i class="fas fa-images"></i>
+                            </div>
+                            <div>
+                                <span class="font-bold text-slate-700 dark:text-slate-300 block">连拍保底</span>
+                                <span class="text-slate-600 dark:text-slate-400 text-xs">关键瞬间（领导抬头、颁奖、握手）使用连拍3-5张选优</span>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center text-blue-600 flex-shrink-0">
+                                <i class="fas fa-cloud"></i>
+                            </div>
+                            <div>
+                                <span class="font-bold text-slate-700 dark:text-slate-300 block">即拍即传</span>
+                                <span class="text-slate-600 dark:text-slate-400 text-xs">重要会议使用WiFi直传或OTG备份，避免单点故障</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 现场质量检查点 -->
+                <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-lg border border-slate-200 dark:border-slate-700">
+                    <h3 class="font-bold text-slate-800 dark:text-white mb-4 flex items-center gap-2 text-lg">
+                        <i class="fas fa-search text-emerald-600"></i> 现场检查清单
+                    </h3>
+                    <div class="space-y-3 text-sm">
+                        <div class="p-3 bg-emerald-50 dark:bg-emerald-900/20 rounded-lg border-l-4 border-emerald-500">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="font-bold text-emerald-900 dark:text-emerald-400">1. 闭眼检查</span>
+                                <span class="text-xs text-emerald-600 bg-emerald-100 px-2 py-0.5 rounded">必做</span>
+                            </div>
+                            <p class="text-slate-600 dark:text-slate-400 text-xs">演讲者特写拍摄后立即回放放大查看眼部，确认无眨眼、眼神专注</p>
+                        </div>
+                        <div class="p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg border-l-4 border-blue-500">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="font-bold text-blue-900 dark:text-blue-400">2. 曝光检查</span>
+                                <span class="text-xs text-blue-600 bg-blue-100 px-2 py-0.5 rounded">必做</span>
+                            </div>
+                            <p class="text-slate-600 dark:text-slate-400 text-xs">查看直方图，确保高光不溢出（过曝）、暗部有细节（欠曝不过度）</p>
+                        </div>
+                        <div class="p-3 bg-purple-50 dark:bg-purple-900/20 rounded-lg border-l-4 border-purple-500">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="font-bold text-purple-900 dark:text-purple-400">3. 摩尔纹检查</span>
+                                <span class="text-xs text-purple-600 bg-purple-100 px-2 py-0.5 rounded">屏幕拍摄</span>
+                            </div>
+                            <p class="text-slate-600 dark:text-slate-400 text-xs">拍摄含屏幕的照片立即检查，如有条纹立即调整快门速度（降至1/100s以下）</p>
+                        </div>
+                        <div class="p-3 bg-orange-50 dark:bg-orange-900/20 rounded-lg border-l-4 border-orange-500">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="font-bold text-orange-900 dark:text-orange-400">4. 构图检查</span>
+                                <span class="text-xs text-orange-600 bg-orange-100 px-2 py-0.5 rounded">必做</span>
+                            </div>
+                            <p class="text-slate-600 dark:text-slate-400 text-xs">确认背景无杂乱物品、无分割线切头、领导面部无遮挡（话筒、水杯）</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 常见错误预防 -->
+                <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-lg border border-slate-200 dark:border-slate-700">
+                    <h3 class="font-bold text-slate-800 dark:text-white mb-4 flex items-center gap-2 text-lg">
+                        <i class="fas fa-ban text-red-500"></i> 常见错误预防
+                    </h3>
+                    <div class="space-y-3 text-sm">
+                        <div class="error-prevent p-3 rounded-lg">
+                            <span class="font-bold text-red-900 dark:text-red-400 block mb-1">❌ 错把领导当观众</span>
+                            <p class="text-slate-600 dark:text-slate-400 text-xs">预防：会前5分钟熟悉座位表，查看名牌，记住主要领导相貌特征</p>
+                        </div>
+                        <div class="error-prevent p-3 rounded-lg">
+                            <span class="font-bold text-red-900 dark:text-red-400 block mb-1">❌ 错过决定性瞬间</span>
+                            <p class="text-slate-600 dark:text-slate-400 text-xs">预防：议程表上标记时间节点，提前1分钟到位，保持连拍就绪状态</p>
+                        </div>
+                        <div class="error-prevent p-3 rounded-lg">
+                            <span class="font-bold text-red-900 dark:text-red-400 block mb-1">❌ 存储卡满/电池空</span>
+                            <p class="text-slate-600 dark:text-slate-400 text-xs">预防：设置低电量预警（20%立即更换），中场休息立即备份与清理废片</p>
+                        </div>
+                        <div class="error-prevent p-3 rounded-lg">
+                            <span class="font-bold text-red-900 dark:text-red-400 block mb-1">❌ 眼镜反光/眯眼</span>
+                            <p class="text-slate-600 dark:text-slate-400 text-xs">预防：侧拍避开正面反光；连拍多张选表情自然、眼睛睁开的照片</p>
+                        </div>
+                        <div class="error-prevent p-3 rounded-lg">
+                            <span class="font-bold text-red-900 dark:text-red-400 block mb-1">❌ 照片跑焦模糊</span>
+                            <p class="text-slate-600 dark:text-slate-400 text-xs">预防：使用单点对焦而非区域对焦，先半按快门确认对焦提示音再全按</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 交付前最终核查表 -->
+            <div class="mt-6 bg-slate-800 dark:bg-slate-900 rounded-2xl p-6 text-white shadow-xl">
+                <h3 class="font-bold text-lg mb-4 flex items-center gap-2 text-emerald-400">
+                    <i class="fas fa-clipboard-check"></i> 交付前最终核查（5分钟快速自检）
+                </h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
+                    <div class="space-y-2">
+                        <h4 class="font-bold text-slate-300 border-b border-slate-700 pb-2">内容完整性</h4>
+                        <ul class="space-y-1 text-slate-400 text-xs">
+                            <li>☐ 主角照片占比≥50%（VIP会议）</li>
+                            <li>☐ 关键环节无遗漏（签到/演讲/颁奖/合影）</li>
+                            <li>☐ 空镜素材齐全（会标/场地/奖品）</li>
+                            <li>☐ 观众反应照片≥10张</li>
+                        </ul>
+                    </div>
+                    <div class="space-y-2">
+                        <h4 class="font-bold text-slate-300 border-b border-slate-700 pb-2">技术质量</h4>
+                        <ul class="space-y-1 text-slate-400 text-xs">
+                            <li>☐ 无闭眼/眯眼/半睁眼照片交付</li>
+                            <li>☐ 无过曝（死白）/严重欠曝（死黑）</li>
+                            <li>☐ 无严重摩尔纹（屏幕照片）</li>
+                            <li>☐ 无明显的跑焦模糊（主体清晰）</li>
+                        </ul>
+                    </div>
+                    <div class="space-y-2">
+                        <h4 class="font-bold text-slate-300 border-b border-slate-700 pb-2">构图规范</h4>
+                        <ul class="space-y-1 text-slate-400 text-xs">
+                            <li>☐ 无背景杂物干扰（水杯/垃圾桶）</li>
+                            <li>☐ 无画面切割（电线切头/门框压顶）</li>
+                            <li>☐ 人物面部无遮挡（话筒/眼镜反光）</li>
+                            <li>☐ 横平竖直（会标/地平线不歪斜）</li>
+                        </ul>
+                    </div>
+                    <div class="space-y-2">
+                        <h4 class="font-bold text-slate-300 border-b border-slate-700 pb-2">交付规范</h4>
+                        <ul class="space-y-1 text-slate-400 text-xs">
+                            <li>☐ 文件命名规范（日期_活动_序号）</li>
+                            <li>☐ 已做基础调色（曝光/白平衡统一）</li>
+                            <li>☐ 敏感信息已删除/打码</li>
+                            <li>☐ 备份双份（本地+云端/硬盘）</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="mt-4 pt-4 border-t border-slate-700 text-xs text-slate-500 italic text-center">
+                    注：打勾表示已核查，未打勾项需在交付前补充或删除对应废片
+                </div>
+            </div>
+        </section>
+
+        <!-- 后期补充技巧 -->
+        <section id="postproduction" class="section-fade mb-16">
             <div class="flex items-center gap-4 mb-6">
                 <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-500 flex items-center justify-center text-white text-xl shadow-lg">
                     <i class="fas fa-edit"></i>
@@ -1178,7 +1274,7 @@
         </div>
     </footer>
 
-    <!-- 快速清单弹窗（带本地存储） -->
+    <!-- 快速清单弹窗 -->
     <div id="quickChecklist" class="fixed inset-0 z-50 hidden no-print">
         <div class="absolute inset-0 bg-slate-900/50 backdrop-blur-sm" onclick="closeQuickChecklist()"></div>
         <div class="absolute inset-x-4 top-20 md:inset-x-auto md:left-1/2 md:-translate-x-1/2 md:w-[600px] bg-white dark:bg-slate-800 rounded-3xl shadow-2xl p-6 max-h-[80vh] overflow-y-auto border border-slate-200 dark:border-slate-700">
@@ -1197,7 +1293,6 @@
             </div>
             
             <div class="space-y-4" id="checklistContainer">
-                <!-- 内容保持不变，与之前版本相同 -->
                 <div class="p-4 bg-sky-50 dark:bg-sky-900/20 rounded-xl border border-sky-200 dark:border-sky-800">
                     <h4 class="font-bold text-sky-900 dark:text-sky-400 mb-3 flex items-center gap-2">
                         <i class="fas fa-battery-full"></i> 设备检查
